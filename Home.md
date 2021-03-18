@@ -1,3 +1,5 @@
 # JavaScript Tutorial List:
-- [[1. Array | Array]]
-- [[2. Maximize Browser Window |Maximize Browser Window]]
+| No | Title    | Remark  |
+| ---:|-------------| -----|
+| 1  | [Array](https://github.com/potatoscript/javascript/wiki/Array) | Basic Array Operation |
+| 2  | [Maximize Browser Window](https://github.com/potatoscript/javascript/wiki/Maximize-Browser-Window)| Open Browser window to Maximum |

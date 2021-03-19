@@ -2,11 +2,12 @@
 * [slice()](#split)
 * [substring()](#substring)
 * [match()](#match)
+* [replace()](#replace) - remove white space
 
-# split
+# split()
 1.1 split() Method -> to split a string into an array of substrings, and returns the new array.
 
-# slice
+# slice()
 1.2 slice() Method -> extracts parts of a string and returns the extracted parts in a new string. Use the start and end parameters to specify the part of the string you want to extract. The first character has the position 0, the second has position 1, and so on.
 
 # substring()
@@ -37,7 +38,7 @@ OUTPUT:
    s3 => 05
 ```
 
-# match:
+# match()  * [split()](#split)
 -searches a string for a match against a regular expression, and returns the matches, as an Array object.
 ```javascript
 var str = "あいお";
@@ -46,7 +47,12 @@ if(!str.match(/[^A-Z a-z 0-9 \s]+/)){
 }
 ```
 
-
+# replace()
+- searches a string for a specified value, or a regular expression, and returns a new string where the specified values are replaced.
+```javascript
+ var str = "a bc d e";
+ str.replace(/\s+/g,''); // output => "abcde"
+```
 
 
 

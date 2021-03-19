@@ -1,3 +1,6 @@
+* [1. split(), slice() and substring()](###  1. split(), slice() and substring() Methods:)
+* [2. match()](###  2. match() Methods:)
+
 ###  1. split(), slice() and substring() Methods:
 
 1.1 split() Method -> to split a string into an array of substrings, and returns the new array.

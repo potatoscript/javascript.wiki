@@ -72,3 +72,23 @@ for(var n=0; n<arry2.length; n++){
 }
 ```
 
+6. Array `push()` and `splice()` and `indexOf()` Methods
+
+   6.1 `push()`   -> adds new items to the end of an array and returns the new length.
+
+   6.2 `splice()` -> adds/removes items to/from an array, and returns the removed item(s).
+
+   6.3 `indexOf()`-> searches the array for the specified item, and returns its position.
+                     Returns **-1** if the item is not found.
+
+```javascript
+if($(this).text().indexOf("★")!=-1){
+   var a = $(this).text().split("★");
+   $(this).text(a.slice(1,2));
+   var index = Array.indexOf($(this).text());
+   Array.splice(index,1);
+}else{
+   Array.push($(this).text());
+   $(this).text("★"+$(this).text());
+}
+```

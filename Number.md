@@ -5,7 +5,7 @@
 * [String to Integer](#String-To-Integer)  
 
 # Number()
-- Converts the object argument to a number that represents the object's value. 
+- Converts the object argument to a number that represents the object's value. [home](#number)
   If the value cannot be converted to a legal number, NaN is returned.
 ```javascript
    var n1 = true;       Number(n1) => 1
@@ -16,19 +16,19 @@
 ```
 
 # ceil()
-- Rounds a number UPWARDS to the nearest integer, and returns the result. If the passed argument is an integer, the value will not be rounded.
+- Rounds a number UPWARDS to the nearest integer, and returns the result. If the passed argument is an integer, the value will not be rounded.[home](#number)
 ```javascript
    Math.ceil()192.16) => 192.2
 ```
 # round()
-- rounds a number to the nearest integer.
+- rounds a number to the nearest integer.[home](#number)
 ```javascript
    Math.round(2.49); => 2 //will rounded down to 2
    Math.round(2.5; => 3 //will rounded up to 3 
 ```
 
 # String-To-Integer
-- replace()
+- replace() [home](#number)
 ```javascript
    var str = "2,222";
    str.replace(",",""); => 2222

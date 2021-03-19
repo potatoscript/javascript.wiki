@@ -1,12 +1,16 @@
-* [1. split(), slice() and substring()](###  1. split(), slice() and substring() Methods:)
-* [2. match()](###  2. match() Methods:)
+* [split()](#split())
+* [slice()](#split())
+* [substring()](#substring())
+* [match()](###  2. match() Methods:)
 
-###  1. split(), slice() and substring() Methods:
+# split()
 
 1.1 split() Method -> to split a string into an array of substrings, and returns the new array.
 
+# slice()
 1.2 slice() Method -> extracts parts of a string and returns the extracted parts in a new string. Use the start and end parameters to specify the part of the string you want to extract. The first character has the position 0, the second has position 1, and so on.
 
+# substring()
 1.3 substring() Method -> extracts the characters from a string, between two specified indices, and returns the new sub string.
 
 EXAMPLE 1:

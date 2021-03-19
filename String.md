@@ -1,0 +1,30 @@
+1. split() Method -> to split a string into an array of substrings, and returns the new array.
+
+2. slice() Method -> extracts parts of a string and returns the extracted parts in a new string. Use the start and end parameters to specify the part of the string you want to extract. The first character has the position 0, the second has position 1, and so on.
+
+3. substring() Method -> extracts the characters from a string, between two specified indices, and returns the new sub string.
+
+EXAMPLE 1:
+```javascript
+   var s = "abc-123";
+   var s1 = String(s).split("-");
+   var s2 = String(s1.slice(0,1).substring(0,1);
+```
+OUTPUT:
+```javascript
+   s1.slice(0,1) => abc
+   s2 => a
+```
+EXAMPLE 2:
+```javascript
+   var t = "20161205";
+   var s1 = t.substring(0,4);
+   var s2 = t.substring(4,6);
+   var s3 = t.substring(6,8);
+```
+OUTPUT:
+```javascript
+   s1 => 2016
+   s2 => 12
+   s3 => 05
+```

@@ -1,5 +1,6 @@
 # Table
 
+* [Change Table row color onclick](#RowColorOnClick)
 * [Get Table row and Column index](#Index)
 
 # Index
@@ -18,3 +19,24 @@
       }
    });
 ```
+
+# RowColorOnClick
+```javascript
+   $("#tableId td")
+   .addClass("tableTd")
+   .click(function(){
+      $("td.tableTd".css("background","white"); //set all row to white background
+      var table = document.getElementById("tableId");
+      var row = table.rows[this.rowIndex];
+      row.cells[0].style.background = "yellow";
+      row.cells[0].style.textDecoration = "blink";
+      row.cells[0].style.fontStyle = "italic/normal/oblique";
+   });
+```
+
+
+
+
+
+
+

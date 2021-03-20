@@ -1,11 +1,108 @@
 # Table
-
-* [Change Table row color onclick](#Row-Color-OnClick)
+* [Blinking Table Cell](#Blinking-Table-Cell)
+* [Create Table](#Create-Table)
+* [Copy Paste table to Excel](#Copy-Paste-to-Excel)
+* [Delete Table Row Onclick](#Delete-Table-Row-Onclick)
 * [Excel Cell Properties](#Excel-Cell-Properties)
 * [Get Table row and Column index](#Index)
 * [Merge Table Cell](#Merge-Table-Cell)
 * [Multiple Select on Table's Row](#Multiple-Select-Row)
+* Protect Excel Sheets - `xls.WorkSheets(1).Protect(Password="potato");`
+* [row color onclick](#Row-Color-OnClick)
 * [Trigger Checkbox](#Trigger-Checkbox)
+
+# Blinking-Table-Cell
+```javascript
+   var bn = 0,arry,arry2,arry3=[];
+   Blink:function(id,row,col,c1,c2,t,bn){
+      document.getElementById(id).rows[row].cells[col].style.background=c1;
+      arry2[bn]==setTimeout(function(){
+         potato.Blink2(id,row,col,c1,c2,t,bn);
+      },t);
+   },
+   Blink2:function(id,row,col,c1,c2,t,bn){
+      document.getElementById(id).rows[row]cells[col].style.background=c2;
+      arry3[bn]=setTimeout(function(){
+         potato.Blink(id,row,col,c1,c2,t,bn);
+      },t);
+   },
+   Clear:function(){
+      for(var i=0;i<b__.length;i++){
+         clearTimeout(arry2[i]);
+         clearTimeout(arry3[i]);
+      }
+   }
+```
+-at application javascript
+```javascript
+   potato.Clear();
+   for(var i=1;i<table.rows.length;i++){
+      if(...){
+         potato.Blink("tableId",i,c,"yellow","white",1000,bn);
+         bn++;
+      }
+   }
+```
+
+# Create-Table
+```javascript
+   var body =document.getElementsByTagName("body")[0];
+   var tbl = document.createElement("table");
+   var tblBody = document.createElement("tbody");
+   var row = document.createElement("tr");
+   var cell = document.createElement("th");
+   var col = document.createTextNode("Machine");
+   cell.appendChild(col);
+   row.appendChild(cell);
+   cell.style.textAlign = "center";
+   tblBody.appendChild(row);
+   tbl.appendChild(tblBody);
+   body.appendChild(tbl);
+   tbl.setAttribute("id","tableId"); 
+```
+
+# Copy-Paste-to-Excel
+```javascript
+   Excel:function(id,w,p){
+      var excel = new ActiveXObject("Excel.Application");
+      var b = document.body,  
+          r = b.createTextRange();
+      r.moveToElementText(document.getElementById(id));
+      r.execCommand("COPY");
+      if(p){
+          excel.visible=true;
+          var s = excel.Worksheets(1);
+          s.Paste;
+          for(var i=0;i<p.length;i++){
+             p[i]();
+          } 
+      }else{
+         var x = this.ActiveXObject("Excel.Application");
+         x.visible = true;
+         if(w && w!=""){
+            var ad = String(location).split("?");
+            var fso = new ActiveXObject("Scripting.FileSystemObject");
+            if(!fso.FolderExists("c:\\potato")){
+               fso.createFolder("c:\\potato");
+            }
+            a = x.Workbooks.Open(ad.slice(0,1)+w);
+         }else{
+            a = x.Workbooks.Add;
+         }
+         var s = a.WorkSheets(1);
+         s.Paste;
+      }
+      window.clipboardData.clearData();
+   }
+```
+
+#Delete-Table-Row-Onclick
+```javascript
+   function deleteRow(r){
+      var i = r.parentNode.parentNode.rowIndex;  
+      document.getElementById("tableId").deleteRow(i);
+   }
+```
 
 # Excel-Cell-Properties
 - only work in IE with ActiveXObject permission set to enabled.
@@ -131,6 +228,56 @@
       }
    }
 ```
+- using function expression in potato.js
+```javascript
+   MultipleSelect : function(symbol,id,c,v,callback){
+      var table = document.getElementById(id);
+      var ci,ri,n = 0;
+      var array1,array2 = [];
+      $("#"+id + " td").click(function(){
+         ci = $(this).parent().children().index(this);
+         ri = $(this).parent().parent().children().index(this.parentNode);
+      });
+      for(var k=1;k<table.rows.length;k++){
+         table.rows[k].onclick=function(){
+            if(ci==c){
+              var row = table.rows[this.rowIndex];
+              if(String(row.cells[ci].innerHTML).indexOf(symbol)==-1){
+                 array2[n]==row.cells[v].innerHTML;
+                 n++;
+                 row.cells[ci].innerHTML=symbol+row.cells[ci].innerHTML;
+              }else{
+                 var val = String(row.cells[ci].innerHTML).split(symbol);
+                 row.cells[ci].innerHTML = val.slice(1,2);
+                 for(var a=0;a<array2.length;a++){
+                    if(array2[a]==row.cells[v].innerText){
+                       array2[a]="";
+                    } 
+                 }
+              }
+              array1 = [];
+              var b = 0;
+              for(var a=0;a<array2.length;a++){
+                 if(array2[a]!="" && array2[a]!="undefined"){
+                    var check2 = 0;
+                    for(var g=0;g<array1.length;g++){
+                       if(array1[g]==array2[a]){
+                          check2 = 1;
+                       }
+                    }
+                    if(check2==0){
+                       array1[b]=array2[a];
+                       b++;
+                    }
+                 }
+              }
+              callback(array1);
+            }
+         }
+      }
+   }
+``` 
+
 
 # Trigger-Checkbox
 - Trigger all the checkbox on the row

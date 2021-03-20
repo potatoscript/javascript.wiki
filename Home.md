@@ -7,6 +7,7 @@
 | [Dialog Box](https://github.com/potatoscript/javascript/wiki/Dialog) | Pop up window |
 | Document Background | `document.body.style.background = "#FFFFFF"; ` |
 | [Event Listener](https://github.com/potatoscript/javascript/wiki/EventListener) | isNumberKey() |
+| Folder Path Full | `document.location.href.substring(0,document.location.href.lastIndexOf("/")+1); ` |
 | [Loops](https://github.com/potatoscript/javascript/wiki/Loops) | for, for/in, for/of, while, do/while |
 | [Maximize Browser Window](https://github.com/potatoscript/javascript/wiki/Maximize-Browser-Window)| Open Browser window to Maximum |
 | [Number](https://github.com/potatoscript/javascript/wiki/Number) | Number converts the object argument to a number that represents the objects's value. If the value cannot be converted to a legal number, NaN is returned. |

@@ -1,4 +1,14 @@
-1. Create an Array
+# Array
+
+* Clearing Array: `arry = [];`
+* [Create an Array](#Create-an-Array) 
+* [Filter Array item](#Filter-Array-item)
+* [in_array function making)[#In-Array]
+* [Max() and Min() Array](#Max-Min-Array)
+* [Array `push()` and `splice()` and `indexOf()` Methods](#Push-Splice-IndexOf)
+* [Sort Array Data in order](#Sort-Array-Data)
+
+# Create-an-Array
 ```javascript
 //Example 1: create an array to set the css property in an object this.e
 var x = {"width":"110px", "height":"100px"};
@@ -12,7 +22,8 @@ myArry[0] = 1;
 myArry[1] = 2;
 alert(myArry.max());
 ```
-2. Create max() and min() function for the array
+[home](#Array)
+# Max-Min-Array
 ```javascript
 Array.prototype.max = function(){
    var max = this[0];
@@ -30,7 +41,8 @@ Array.prototype.min = function(){
    return min;
 }
 ```
-3. Sort Array Data in order:
+[home](#Array)
+# Sort-Array-Data
 ```javascript
 var g,g1,g2 = new Array();
 var j=0;
@@ -52,10 +64,8 @@ for(var k=0;k<g1.length;k++){
    }
 }
 ```
-
-4. Clearing Array: arry = [];
-
-5. Filter Array item: 
+[home](#Array)
+# Filter-Array-item 
 ```javascript
 var arry1 = [a,b,c,d,e,f,g];
 var arry2 = [c,g];
@@ -71,8 +81,8 @@ for(var n=0; n<arry2.length; n++){
    }
 }
 ```
-
-6. Array `push()` and `splice()` and `indexOf()` Methods
+[home](#Array)
+# Push-Splice-IndexOf
 
    6.1 `push()`   -> adds new items to the end of an array and returns the new length.
 
@@ -92,3 +102,25 @@ if($(this).text().indexOf("★")!=-1){
    $(this).text("★"+$(this).text());
 }
 ```
+[home](#Array)
+# In-Array
+```javascript
+   Array.prototype.in_array = function(v){
+      for(var i=0; i<this.length;i++){
+         if(this[i]==v)
+            return true;
+      }
+      return false;
+   }
+   //example of usage
+   var arry = [5,10,15,20,25];
+   document.writeln(arry.in_array(10)); // output => true
+```
+
+
+
+
+
+
+
+

@@ -84,11 +84,11 @@ for(var n=0; n<arry2.length; n++){
 [home](#Array)
 # Push-Splice-IndexOf
 
-   6.1 `push()`   -> adds new items to the end of an array and returns the new length.
+   1. `push()`   -> adds new items to the end of an array and returns the new length.
 
-   6.2 `splice()` -> adds/removes items to/from an array, and returns the removed item(s).
+   2. `splice()` -> adds/removes items to/from an array, and returns the removed item(s).
 
-   6.3 `indexOf()`-> searches the array for the specified item, and returns its position.
+   3. `indexOf()`-> searches the array for the specified item, and returns its position.
                      Returns **-1** if the item is not found.
 
 ```javascript
@@ -116,7 +116,7 @@ if($(this).text().indexOf("★")!=-1){
    var arry = [5,10,15,20,25];
    document.writeln(arry.in_array(10)); // output => true
 ```
-
+[home](#Array)
 
 
 

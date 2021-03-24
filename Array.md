@@ -3,7 +3,7 @@
 * Clearing Array: `arry = [];`
 * [Create an Array](#Create-an-Array) 
 * [Filter Array item](#Filter-Array-item)
-* [in_array function making)[#In-Array]
+* [in_array function making](#In-Array)
 * [Max() and Min() Array](#Max-Min-Array)
 * [Array `push()` and `splice()` and `indexOf()` Methods](#Push-Splice-IndexOf)
 * [Sort Array Data in order](#Sort-Array-Data)

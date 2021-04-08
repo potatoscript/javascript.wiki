@@ -83,7 +83,19 @@ if($(this).text().indexOf("★")!=-1){
 ### Map
 -
 ```javascript
-
+   function content(value, index, arr) {
+       if (
+             value["process_td_tms_id"] == result[j]["id"] &&
+             value["process_date"] == date[k]
+       ) {
+           return value["process_content"];
+       }
+       return "";
+   }
+   var a = result2.map(content).filter(String);
+   for (var z = 0; z < a.length; z++) {
+       dat += "<p class='process'>"+a[z]+"</p>";
+   }
 ```
 
 

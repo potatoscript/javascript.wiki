@@ -7,6 +7,7 @@
 * [Map to return multiple value](#Map)
 * [Max() and Min() Array](#Max-Min-Array)
 * [Array `push()` and `splice()` and `indexOf()` Methods](#Push-Splice-IndexOf)
+* [Remove Data on click](#Remove-Array-Data)
 * [Sort Array Data in order](#Sort-Array-Data)
 
 ### Create-an-Array
@@ -116,6 +117,86 @@ Array.prototype.min = function(){
    for(var i=1; i<len; i++)
       if(this[i]<min)min=this[i];
    return min;
+}
+```
+
+[home](#home)
+### Remove-Array-Data
+```js
+function ShowProcessItem(table) {
+    jQuery("#div_process_delete").html(table.rows[ri].cells[ci].innerHTML);
+    var a = document.getElementById("div_process_delete");
+    var b = a.getElementsByTagName("div");
+    if (b.length > 0) {
+        var html = "<table id='table_process_delete'>";;
+        html += "<tr>";
+        html += "<th>DELETE</th><th style='width:10px'>X</th>";
+        html+="</tr>"
+        for (var i = 0; i < b.length;i++) {
+            html += "<tr>";
+            html += "<td><div>"+b[i].innerHTML+"</div></td><td style='width:10px'></td>";
+            html += "</tr>";
+        }
+        html += "</table>";
+        jQuery("#div_process_delete")
+            .css({
+                "position": "absolute",
+                "top": event.clientY - 30 + "px",
+                "left": event.clientX - 270 + "px"
+            })
+            .show()
+            .html(html);
+        jQuery('#table_process_delete th').click(function () {
+            jQuery("#div_process_delete").hide();
+        });
+        jQuery('#table_process_delete td')
+            .click(function (event) {//for multiple select on process
+                var ci_process = jQuery(this).parent().children().index(this);
+                var ri_process = jQuery(this).parent().parent().children().index(this.parentNode);
+
+                var table_process_delete = document.getElementById("table_process_delete");
+                var table = document.getElementById("table_data");
+
+                jQuery.ajax({
+                    type: "POST",
+                    url: _url + 'Home/DeleteProcess',
+                    data: jQuery.param({
+                        id: parseInt(table.rows[ri].cells[5].innerText),
+                        date: table.rows[1].cells[ci].innerText,
+                        content: table_process_delete.rows[ri_process].cells[0].innerText
+                    }),
+                    success: function (res) {
+                        var table = document.getElementById("table_data");
+                        table.rows[ri].cells[ci].innerHTML = "";
+                        var a = document.getElementById("div_process_delete");
+                        var b = a.getElementsByTagName("div");
+                        var c = 0;
+                        for (var i = 0; i < b.length; i++) {
+                            if (
+                                b[i].innerText !="" &&
+                                b[i].innerText != table_process_delete.rows[ri_process].cells[0].innerText
+                            ) {
+                                table.rows[ri].cells[ci].innerHTML += "<div class='process' >" + b[i].innerText + "</div>";
+                                
+                            }
+                            if (b[i].innerText == table_process_delete.rows[ri_process].cells[0].innerText){
+                                b[i].innerText = "";
+
+                                //table_process_delete.rows[ri_process].cells[0].innerHTML = "";
+                                
+                            }
+                            if (b[i].innerText != "") {
+                                c = 1;
+                            }
+                        }
+                        if(c!=1)
+                            jQuery("#div_process_delete").hide();
+                    }
+                });
+            })
+    } else {
+        jQuery("#div_process_delete").hide();
+    }   
 }
 ```
 

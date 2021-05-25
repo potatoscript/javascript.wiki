@@ -1,6 +1,6 @@
 # EventListener
 * [isNumberKey()](#isNumberKey)
-* Enter Key : `e.keyCode == 13'
+* Enter Key : `e.keyCode == 13`
 
 # isNumberKey
 ```javascript

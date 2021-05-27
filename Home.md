@@ -13,6 +13,7 @@
 | [Maximize Browser Window](https://github.com/potatoscript/javascript/wiki/Maximize-Browser-Window)| Open Browser window to Maximum |
 | [Number](https://github.com/potatoscript/javascript/wiki/Number) | Number converts the object argument to a number that represents the objects's value. If the value cannot be converted to a legal number, NaN is returned. |
 | Reload page | `this.location.reload(true); ` |
+| [Scrollable Table](https://github.com/potatoscript/javascript/wiki/Scrollable-Table) | onscroll |
 | [String](https://github.com/potatoscript/javascript/wiki/String) | Strings are used for storing and manipulating text |
 | [Table](https://github.com/potatoscript/javascript/wiki/Table) | Making Table dynamically |
 | Title of Page | `document.title = "title"; ` |

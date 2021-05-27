@@ -18,7 +18,7 @@
         z-index: 300;
     }
 ```
--js
+- JS
 ```js
 function scrollx() {
     for (var s = document.getElementsByClassName("locked_left"), t = 0; t < s.length; t++) {

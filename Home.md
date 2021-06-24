@@ -3,6 +3,7 @@
 | -------------| -----|
 | [Array](https://github.com/potatoscript/javascript/wiki/Array) | Basic Array Operation |
 | Browser modes setting | `<meta content = "IE=EmulateIE10">` this will force the browser to use IE version 10 |
+| [Chart.js](https://github.com/potatoscript/javascript/wiki/Chart.js) | Create chart with chart.js library |
 | [Conditions](https://github.com/potatoscript/javascript/wiki/Conditions) | if/else/else if/switch |
 | [Date](https://github.com/potatoscript/javascript/wiki/Date) | Date object |
 | [Dialog Box](https://github.com/potatoscript/javascript/wiki/Dialog) | Pop up window |

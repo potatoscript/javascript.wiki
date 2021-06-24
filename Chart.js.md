@@ -1,3 +1,12 @@
+### home
+
+|||
+|---|---|
+| ■ [Basic](#Basic)||
+| ■ [Click event on Chart item](#onClick)||
+
+[home](#home)
+### Basic
 - Create the Canvas tag in html to hold the chart
 ```html
    <div style="height:300px;width:300px">
@@ -232,3 +241,35 @@ function barChart() {
 }
 
 ```
+
+### onClick
+```javascript
+     options: {
+            hover: {
+                  onHover: function (e) {
+                     var point = this.getElementAtEvent(e);
+                     if (point.length) e.target.style.cursor = "pointer";
+                     else e.target.style.cursor = "default";
+                  }
+            },
+            onClick: function(evt,item){
+                 /*
+                   var activePoint = this.getElementAtEvent(evt)[0];
+                   var data = activePoint._chart.data;
+                   var datasetIndex = activePoint._datasetIndex;
+                   var label = data.datasets[datasetIndex].label;
+                   var value = data.datasets[datasetIndex].data[activePoint._index];
+                 */
+                 if (item[0]._index < 4) {
+                    document.getElementById("outputYear").value = this.data.labels[item[0]._index];
+                    document.getElementById('btnChartPieOverall').click();
+                 } else {
+                     var m = this.data.labels[item[0]._index];
+                     document.getElementById("outputMonth").value = m;
+                     document.getElementById('btnChartPieOverall').click();
+                 }
+            },
+      }
+```
+
+

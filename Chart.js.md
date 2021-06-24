@@ -242,6 +242,7 @@ function barChart() {
 
 ```
 
+[home](#home)
 ### onClick
 ```javascript
      options: {

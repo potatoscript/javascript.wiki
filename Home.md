@@ -12,6 +12,7 @@
 | Folder Path Full | `document.location.href.substring(0,document.location.href.lastIndexOf("/")+1); ` |
 | [getElementsByClassName](https://github.com/potatoscript/javascript/wiki/getElementsByClassName) | the use of this |
 | [Loops](https://github.com/potatoscript/javascript/wiki/Loops) | for, for/in, for/of, while, do/while |
+| [IIFE & XMLHttpRequest](https://github.com/potatoscript/javascript/wiki/IIFE-XMLHttpRequest) | IIFE Immediately Invoked Function Expression & Fetch data from PHP with HttpRequest|
 | [Maximize Browser Window](https://github.com/potatoscript/javascript/wiki/Maximize-Browser-Window)| Open Browser window to Maximum |
 | [Number](https://github.com/potatoscript/javascript/wiki/Number) | Number converts the object argument to a number that represents the objects's value. If the value cannot be converted to a legal number, NaN is returned. |
 | Reload page | `this.location.reload(true); ` |

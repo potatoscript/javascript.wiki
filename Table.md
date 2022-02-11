@@ -8,6 +8,7 @@
 * [Merge Table Cell](#Merge-Table-Cell)
 * [Multiple Select on Table's Row](#Multiple-Select-Row)
 * Protect Excel Sheets - `xls.WorkSheets(1).Protect(Password="potato");`
+* [row onclick pure javascript](#Row-OnClick)
 * [row color onclick](#Row-Color-OnClick)
 * [Trigger Checkbox](#Trigger-Checkbox)
 
@@ -298,5 +299,16 @@ or
    };
 ```
 
-
+# Row-OnClick
+```javascript
+  var rows = document.getElementById("list").rows;
+  for (i = 0; i < rows.length; i++) {
+     rows[i].onclick = function(){ 
+        return function(){
+	   var id = this.cells[0].innerHTML;
+	   alert("id:" + id);
+	};
+    }(rows[i]);
+  }
+```
 

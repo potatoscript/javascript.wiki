@@ -23,5 +23,5 @@
 | Title of Page | `document.title = "title"; ` |
 | URL get | `window.location.href; ` |
 | Window open | `window.open('?url=pims.master','_blank'); ` |
-
+| [Tutorial 01](https://github.com/potatoscript/javascript/wiki/tutorial-01) | Basic  |
 

@@ -2,6 +2,7 @@
 * [index.html](#html)
 * [site.js](#site)
 * [data.php](#data)
+* [style.css](#style)
 
 ### index
 ```html
@@ -212,4 +213,50 @@ foreach ($array as $value) {
 echo json_encode($datalist);
 
 ?>
+```
+
+[home](#home)
+### style
+```css
+body {
+  margin-top: 50px;
+  margin-left: 50px;
+  font-family:arial;
+  font-size:15px;
+}
+button{
+	height:30px;
+	width:80px;
+	font-size:13px;
+}
+input{
+	height:25px;
+	width:100px;
+	font-size:13px;
+	border-radius:5px;
+	text-align:center;
+	background-color:lightyellow;
+}
+#table {
+  border-collapse: collapse;
+  margin-top: 5px;
+}
+#table th {
+  border: 1px solid black;
+  padding-left: 15px;
+}
+#table td {
+  border: 1px solid black;
+  padding-left: 15px;
+}
+#table tr:nth-child(even) th {
+  background: #c5e9ff;
+}
+#table tr:nth-child(odd) td {
+  background: lightyellow;
+}
+#table tr:hover td {
+  background: pink;
+  cursor: pointer;
+}
 ```

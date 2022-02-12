@@ -88,6 +88,92 @@ function Delete(id){
 }
 ```
 
+*Improved version
+```javascript
+var a_name =[];
+var a_age =[];
+var del=[];
+window.onload=function(){
+  Read();
+}
+	
+function ResponsePost(Omodel,param,callback){
+	var params = typeof param == 'string' ? param : Object.keys(param).map(
+			 function(k){ return encodeURIComponent(k) + '=' + encodeURIComponent(param[k]) }
+	 ).join('&');
+	var xhttp = new XMLHttpRequest();
+	xhttp.open('POST', Omodel);
+	xhttp.onreadystatechange = function() {
+		if (xhttp.readyState==4 && xhttp.status==200) {
+			callback(xhttp.responseText);
+		}
+	};
+	xhttp.setRequestHeader("Content-type","application/x-www-form-urlencoded"),
+	xhttp.setRequestHeader("Chartset","UTF-8"),
+	xhttp.send(params);
+	return xhttp;
+};
+
+function table(model,param, div){
+	return ResponsePost(model,param,function(data){
+		var	t = "<table class='potato-list-table' id='table' >";
+		var i=JSON.parse(data);
+		var o=0;
+		t+="<tr>";
+		for(var e in i[0]){
+				if(i[0][e]!="")
+				t+="<th>"+i[0][e]+"</th>";
+				else
+				t+="<th style='display:none'>"+i[0][e]+"</th>";
+				o++;
+		}
+		t+="</tr>";
+		for(var n in i){
+			if("undefined" != i[n][0] && null != i[n][0] && n>0 && i[n][1]!="" ){
+				t+="<tr>";
+				for(var s=0;s<o;s++){
+					if(i[0][s]!=""){
+						t+="<td>"+i[n][s]+"</td>";
+					}
+					else
+					t+="<td style='display:none'>"+i[n][s]+"</td>";
+				}
+				t+="</tr>"
+			}
+		}
+		t+="</table>";
+		document.getElementById(div).innerHTML = t;
+		
+		var rows = document.getElementById("table").rows;
+		for (i = 0; i < rows.length; i++) {
+			rows[i].onclick = function(){ return function(){
+				 document.getElementById("name").value = this.cells[1].innerHTML;
+				 document.getElementById("age").value = this.cells[2].innerHTML;
+			};}(rows[i]);
+		}
+	});
+}
+
+function Add(){
+	var name_ = document.getElementById("name").value;
+    var age_ = 	document.getElementById("age").value;
+	a_name.push(name_);
+	a_age.push(age_);
+	Read();
+}
+
+function Delete(id){
+   del.push(id);
+   Read();
+}
+
+function Read(){
+	table("data.php","name="+a_name+"&age="+a_age+"&del="+del,"table1");
+	document.getElementById("name").value = "-";
+	document.getElementById("age").value = "-";
+}
+```
+
 [home](#home)
 ### data
 ```php

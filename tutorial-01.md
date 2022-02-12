@@ -15,16 +15,15 @@
     <title>Web App Basic</title>
 </head>
 <body>
-	Name : <input type="text" id="name" value="-" />
-	<span style="margin-left:10px;"/>
-	Age  : <input type="text" id="age" value="-" />
-	<span style="margin-left:30px;"/>
-	<button id="add" onclick="Add()" >Add</button>
-	<br><br>
+    Name : <input type="text" id="name" value="-" />
+    <span style="margin-left:10px;"/>
+    Age  : <input type="text" id="age" value="-" />
+    <span style="margin-left:30px;"/>
+    <button id="add" onclick="Add()" >Add</button>
+    <br><br>
     Table 1:
     <div id="table1"></div>
-        
-	<script src="site.js?v=13"></script>	
+    <script src="site.js?v=13"></script>	
 </body>
 </html>
 ```
